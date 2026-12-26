@@ -1,4 +1,3 @@
-@'
 import argparse
 import datetime as dt
 import json
@@ -73,4 +72,3 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-'@ | Set-Content -Encoding UTF8 src\iot\sensor.py
