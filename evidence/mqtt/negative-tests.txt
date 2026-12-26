@@ -1,0 +1,28 @@
+﻿=== 1. YANLIS PAROLA ===
+docker : Connection error: Not authorized
+At line:1 char:1
++ docker exec mqtt-broker-test mosquitto_pub -h 127.0.0.1 -p 8883 --caf ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Connection error: Not authorized:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Error: A network protocol error occurred when communicating with the broker
+
+=== 2. CAPRAZ KONU (sensor1 -> sensor2) ===
+
+=== 3. COLLECTOR YAYIN ===
+
+=== 2. CAPRAZ KONU (sensor1 -> sensor2) ===
+Client null sending CONNECT
+Client auto-35504F92-4E26-9701-F77C-AACC70EE7C23 received CONNACK (0)
+Client auto-35504F92-4E26-9701-F77C-AACC70EE7C23 sending PUBLISH (d0, q0, r0, m1, 'campus/g04/sensor2/temperature', ... (18 bytes))
+Client auto-35504F92-4E26-9701-F77C-AACC70EE7C23 sending DISCONNECT
+
+EXIT_CODE=0
+=== 3. COLLECTOR YAYIN ===
+Client null sending CONNECT
+Client auto-04448073-3249-C8BE-A7D3-D89053E104AB received CONNACK (0)
+Client auto-04448073-3249-C8BE-A7D3-D89053E104AB sending PUBLISH (d0, q0, r0, m1, 'campus/g04/collector/test', ... (20 bytes))
+Client auto-04448073-3249-C8BE-A7D3-D89053E104AB sending DISCONNECT
+
+EXIT_CODE=0
