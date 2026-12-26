@@ -113,4 +113,3 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-'@ | Set-Content -Encoding UTF8 src\iot\collector.py
