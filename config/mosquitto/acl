@@ -1,4 +1,4 @@
-﻿user sensor1_user
+user sensor1_user
 topic write campus/+/sensor1/#
 
 user sensor2_user
