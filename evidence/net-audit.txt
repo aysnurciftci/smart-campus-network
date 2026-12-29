@@ -1,0 +1,15 @@
+=== DOCKER NETWORKS ===
+kampus-repo_users | internal=false | subnet=10.77.10.0/24
+kampus-repo_devices | internal=false | subnet=10.77.20.0/24
+kampus-repo_backend | internal=true | subnet=10.77.30.0/24
+=== IP ADDR & ROUTE (client1) ===
+2: eth0@if15: <BROADCAST,MULTICAST,UP,LOWER_UP,M-DOWN> mtu 1500 qdisc noqueue state UP 
+    link/ether e6:0e:13:5d:1c:6a brd ff:ff:ff:ff:ff:ff
+    inet 10.77.10.11/24 brd 10.77.10.255 scope global eth0
+       valid_lft forever preferred_lft forever
+default via 10.77.10.1 dev eth0 
+10.77.10.0/24 dev eth0 scope link  src 10.77.10.11 
+=== NEGATIVE TEST 1: client1 -> app1 (10.77.30.11:8080) ===
+PASS: client1 blocked from app1
+=== NEGATIVE TEST 2: sensor1 -> app1 (10.77.30.11:8080) ===
+PASS: sensor1 blocked from app1

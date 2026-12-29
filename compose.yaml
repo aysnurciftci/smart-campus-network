@@ -1,0 +1,98 @@
+services:
+  proxy:
+    image: caddy:2.8.4-alpine
+    container_name: g05-proxy
+    sysctls:
+      net.ipv4.ip_forward: "0"
+    ports:
+      - "127.0.0.1:8443:443"
+    networks:
+      users:
+        ipv4_address: 10.77.10.10
+      backend:
+        ipv4_address: 10.77.30.10
+
+  client1:
+    image: alpine:3.20
+    container_name: g05-client1
+    command: ["sleep", "infinity"]
+    networks:
+      users:
+        ipv4_address: 10.77.10.11
+
+  client2:
+    image: alpine:3.20
+    container_name: g05-client2
+    command: ["sleep", "infinity"]
+    networks:
+      users:
+        ipv4_address: 10.77.10.12
+
+  sensor1:
+    image: python:3.12-alpine
+    container_name: g05-sensor1
+    command: ["sleep", "infinity"]
+    networks:
+      devices:
+        ipv4_address: 10.77.20.11
+
+  sensor2:
+    image: python:3.12-alpine
+    container_name: g05-sensor2
+    command: ["sleep", "infinity"]
+    networks:
+      devices:
+        ipv4_address: 10.77.20.12
+
+  broker:
+    image: eclipse-mosquitto:2.0.20
+    container_name: g05-broker
+    sysctls:
+      net.ipv4.ip_forward: "0"
+    networks:
+      devices:
+        ipv4_address: 10.77.20.10
+      backend:
+        ipv4_address: 10.77.30.20
+
+  app1:
+    image: python:3.12-alpine
+    container_name: g05-app1
+    command: ["sleep", "infinity"]
+    networks:
+      backend:
+        ipv4_address: 10.77.30.11
+
+  app2:
+    image: python:3.12-alpine
+    container_name: g05-app2
+    command: ["sleep", "infinity"]
+    networks:
+      backend:
+        ipv4_address: 10.77.30.12
+
+  collector:
+    image: python:3.12-alpine
+    container_name: g05-collector
+    command: ["sleep", "infinity"]
+    networks:
+      backend:
+        ipv4_address: 10.77.30.21
+
+networks:
+  users:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 10.77.10.0/24
+  devices:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 10.77.20.0/24
+  backend:
+    driver: bridge
+    internal: true
+    ipam:
+      config:
+        - subnet: 10.77.30.0/24
